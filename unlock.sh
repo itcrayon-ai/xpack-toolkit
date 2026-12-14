@@ -19,7 +19,7 @@ umask 077
 # Release 来源仓库。默认是上游；fork 之后**不用改这里**——脚本会从自己的抓取地址
 # 反推 OWNER/REPO（`curl <自己的 raw 地址> | bash` 即自动用自己的 Release）。
 # 显式 `REPO=owner/repo` 或 `sudo env REPO=owner/repo bash` 依旧优先。
-REPO_DEFAULT="keweiya/xpack-toolkit"
+REPO_DEFAULT="itcrayon-ai/xpack-toolkit"
 REPO_EXPLICIT="${REPO:+1}"
 REPO="${REPO:-$REPO_DEFAULT}"
 
@@ -88,7 +88,7 @@ pick_repo() {
   if [ -n "${BOOTSTRAP_REPO:-}" ]; then printf '%s\n' "$BOOTSTRAP_REPO"; return 0; fi
   printf '%s\n' "$REPO_DEFAULT"
 }
-# 把「本次用哪个仓库、依据是什么」无条件打出来：fork 用户看到 keweiya/… 就知道
+# 把「本次用哪个仓库、依据是什么」无条件打出来：fork 用户看到 itcrayon-ai/… 就知道
 # 推断没生效，而不是稀里糊涂装上上游产物（REPO= 或改 REPO_DEFAULT 都能修正）。
 resolve_repo_source() {
   local detected
@@ -1059,7 +1059,7 @@ LICENSE_OUT="$PERSIST/license.txt"
 export LIC_EDITION="${EDITION:-enterprise}"
 LIC_EXPIRES="${EXPIRES:-9999-12-31}"
 LIC_NODES="${NODES:-999}"
-LIC_ASSIGNEE="${ASSIGNEE:-keweiya}"
+LIC_ASSIGNEE="${ASSIGNEE:-itcrayon-ai}"
 LIC_ISSUER="${ISSUER:-lxware}"
 LIC_SMS="${SMS_TOTAL:-100000}"
 LIC_VERSION="${VERSION_CONSTRAINT:-all}"
