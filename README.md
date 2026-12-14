@@ -7,13 +7,13 @@
 国外服务器：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/keweiya/xpack-toolkit/main/unlock.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/itcrayon-ai/xpack-toolkit/main/unlock.sh | sudo bash
 ```
 
 国内服务器（走 ghfast.top 加速镜像）：
 
 ```bash
-curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/keweiya/xpack-toolkit/main/unlock.sh | sudo bash
+curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/itcrayon-ai/xpack-toolkit/main/unlock.sh | sudo bash
 ```
 
 下载线路由**你敲的那条命令**决定，脚本不再额外探测：
@@ -32,7 +32,7 @@ curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/keweiya/xpack-to
 ```
 == Release source: NonOT7/xpack-toolkit (detected from the bootstrap URL)   # 抓到了
 == Release source: NonOT7/xpack-toolkit (from REPO)                        # 你显式指定了
-== Release source: keweiya/xpack-toolkit (REPO_DEFAULT; 拿不到 curl 命令行)  # 回落
+== Release source: itcrayon-ai/xpack-toolkit (REPO_DEFAULT; 拿不到 curl 命令行)  # 回落
 ```
 
 第三种只会出现在「脚本先存成文件再跑」（没有 curl 可读）的情况下，此时用的是 `REPO_DEFAULT`，所以 **fork 仍然要把 `REPO_DEFAULT` 改成自己**（见下）。
@@ -47,15 +47,15 @@ curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/keweiya/xpack-to
 | 你在**自己的 fork** 里跑 Actions 发出 `core-vX.Y.Z` | 产物只落在**你自己的 Releases**，上游脚本不会去拉 |
 | 你 `curl` **自己的** raw 地址 | 自动推断出 `你的用户名/xpack-toolkit`，全程用自己的 Release、自己的 `sqlite3mini` |
 
-> **README 不会跟着 fork 自动改名。** fork 出来的仓库里，上面那两条安装命令仍然写着 `keweiya/xpack-toolkit`——照着 README 敲的人，用的还是上游产物。脚本的自动推断只在「你敲的地址属于你自己」时才生效，所以 fork 后第一件事是把 README 里的地址换掉。
+> **README 不会跟着 fork 自动改名。** fork 出来的仓库里，上面那两条安装命令仍然写着 `itcrayon-ai/xpack-toolkit`——照着 README 敲的人，用的还是上游产物。脚本的自动推断只在「你敲的地址属于你自己」时才生效，所以 fork 后第一件事是把 README 里的地址换掉。
 
 在自己 fork 里发一版：
 
 0. 先把 README 和 `unlock.sh` 里的仓库名换成自己（**两处都要改**，`README` 与 `REPO_DEFAULT` 不一致时单测会直接变红）：
 
 ```bash
-sed -i "s#keweiya/xpack-toolkit#<你的用户名>/xpack-toolkit#g" README.md unlock.sh
-grep -rn "keweiya/xpack-toolkit" README.md unlock.sh   # 应该没有输出
+sed -i "s#itcrayon-ai/xpack-toolkit#<你的用户名>/xpack-toolkit#g" README.md unlock.sh
+grep -rn "itcrayon-ai/xpack-toolkit" README.md unlock.sh   # 应该没有输出
 ```
 
    `REPO_DEFAULT` 为什么**必改**：地址推断是尽力而为——`curl … | sudo bash` 里 curl 传完就退出，扫不到就回落到 `REPO_DEFAULT`。改成自己的仓库名后，无论推断成功与否都不会装到上游产物；反之只改 README、不改 `REPO_DEFAULT`，一旦推断失败就会静默装成上游版本。
@@ -280,7 +280,7 @@ curl -fsSL https://raw.githubusercontent.com/<你>/xpack-toolkit/main/unlock.sh 
   | sudo env REPO=<你>/xpack-toolkit bash
 
 # ② 永久：在 fork 里把默认仓库改成自己（README 与 unlock.sh 一起改，单测会校验一致性）
-sed -i "s#keweiya/xpack-toolkit#<你>/xpack-toolkit#g" README.md unlock.sh
+sed -i "s#itcrayon-ai/xpack-toolkit#<你>/xpack-toolkit#g" README.md unlock.sh
 ```
 
 顺带确认 fork 那边真的发出了目标版本：`gh release list -R <你>/xpack-toolkit`，且该 tag 不是 draft / prerelease（脚本只认正式版）。
